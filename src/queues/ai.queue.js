@@ -1,10 +1,9 @@
-import {queue as aiQueue} from "bullmq" 
-import {redisClient} from "../config/redis" 
+import { Queue } from "bullmq";
+import { redisClient } from "../config/redis.js";
 
-export const aiQueue = new aiQueue("ai",{
-    connection:redisClient
-})
-
-aiQueue.process(async(job)=>{
-    console.log("Processing job",job.data)
-})
+// Create and export the queue instance
+// We don't utilize .process() here; that belongs in the worker.
+export const aiQueue = new Queue("ai", {
+    connection: redisClient,
+    skipConfigValidation: true
+});

@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
-const DBConnect=()=>{
+
+const DBConnect = async () => {
     try {
-        mongoose.connect(process.env.MONGO_URI,()=>{
-            console.log("MongoDB Connected")
-        })
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("MongoDB Connected");
     } catch (error) {
-        console.log("MongoDB Connection Error",error)
+        console.log("MongoDB Connection Error", error);
     }
 }
-export default DBConnect    
+export default DBConnect;
